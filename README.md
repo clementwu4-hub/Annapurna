@@ -8,25 +8,18 @@
   An AI-native open research and creation organization for everyday people.
 </p>
 
+<p align="center">
+  <a href="https://clementwu4-hub.github.io/Annapurna/"><strong>Read the Manifesto &amp; Project Proposal →</strong></a>
+</p>
+
 ---
 
-## About
+**Annapurna** is an open research and creation community for curious people outside universities and big tech—anyone who wants to investigate a question, publish an independent work, receive thoughtful feedback, or collaborate on ideas that matter.
 
-This repository hosts the project proposal & manifesto page for **Annapurna**, built as a zero-dependency static site for **GitHub Pages**.
-
-### Files
-
-- `index.html` — The English manifesto & project proposal page.
-- `assets/logo-wordmark.svg` — Primary Annapurna skyline mark with `ANNAPURNA` above the summit.
-- `assets/logo-mark.svg` — Pure Annapurna mountain skyline mark (no text).
-- `assets/favicon.svg` — Simplified mountain icon for browser tabs.
-
-## Publishing on GitHub Pages
-
-1. Push this folder to a GitHub repository (e.g., `annapurna`).
-2. Go to **Repository Settings → Pages → Build and deployment**, set Source to **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
-3. Your site will be live at `https://<your-username>.github.io/<repo-name>/`.
+- **Not limited to AI topics.** Use any AI tools you like; no credentials or coding background required.
+- **Publish directly.** Post an early idea or share a finished piece without waiting for committee approval.
+- **Epistemic honesty.** Clearly separate hypotheses from evidence, and credit contributors transparently.
 
 ## Contact
 
-- Email: `clementwu4@gmail.com`
+- Email: [clementwu4@gmail.com](mailto:clementwu4@gmail.com)
