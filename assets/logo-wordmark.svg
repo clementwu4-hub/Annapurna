@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" fill="none">
+  <style>
+    .wordmark {
+      fill: #141413;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: 0.38em;
+    }
+    .peak { stroke: #141413; }
+    .ridge { stroke: #767670; }
+    .base { stroke: #141413; stroke-opacity: 0.25; }
+    @media (prefers-color-scheme: dark) {
+      .wordmark { fill: #F4F4F1; }
+      .peak { stroke: #F4F4F1; }
+      .ridge { stroke: #9499A1; }
+      .base { stroke: #F4F4F1; stroke-opacity: 0.25; }
+    }
+  </style>
+  <!-- ANNAPURNA wordmark centered above the summit -->
+  <text x="163" y="28" text-anchor="middle" class="wordmark">ANNAPURNA</text>
+
+  <!-- Authentic Annapurna Massif skyline -->
+  <g transform="translate(30, 26)">
+    <path
+      class="peak"
+      d="M14 68 L30 56 L40 46 L48 44 L58 27 L64 21 L72 26 L84 36 L94 42 L106 31 L115 27 L126 35 L134 43 L143 38 L147 37 L157 52 L168 62 L180 57 L193 41 L203 25 L206 28.5 L209.5 24 L220 43 L233 56 L246 68"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path class="ridge" d="M53 35 L64 30 L74 35" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+    <path class="ridge" d="M106 37 L115 33 L123 39" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+    <path class="ridge" d="M198 37 L205.5 33 L213 38" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+    <path class="base" d="M14 75 H246" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annapurna — Idea is what matters.</title>
+  <meta name="description" content="An AI-native open research and creation organization for everyday people. Publish ideas, share works, get thoughtful feedback, and find collaborators." />
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Annapurna — Idea is what matters." />
+  <meta property="og:description" content="An AI-native open research and creation organization for everyday people." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Annapurna — Idea is what matters." />
+  <meta name="twitter:description" content="An AI-native open research and creation organization for everyday people. No lab, no gatekeepers, no credentials required." />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <style>
+    :root {
+      --bg: #f9f9f7;
+      --surface: #ffffff;
+      --surface-subtle: #f2f2ee;
+      --border: #e4e4dd;
+      --text: #151513;
+      --text-secondary: #4a4a45;
+      --muted: #76766f;
+      --logo-primary: #151513;
+      --logo-secondary: #7c7f85;
+      --accent: #151513;
+      --accent-fg: #f9f9f7;
+      --highlight: #ecece6;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.dark {
+      --bg: #0f1114;
+      --surface: #16191e;
+      --surface-subtle: #1c2027;
+      --border: #262b33;
+      --text: #f3f3ef;
+      --text-secondary: #c5c8ce;
+      --muted: #8b929c;
+      --logo-primary: #f3f3ef;
+      --logo-secondary: #8b929c;
+      --accent: #f3f3ef;
+      --accent-fg: #0f1114;
+      --highlight: #1f242c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13.5px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-family: var(--mono);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* Main Column */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px 110px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-emblem {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .hero-emblem-wordmark {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 6vw, 54px);
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+
+    .hero-lead {
+      font-size: 18.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 610px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-meta span::before {
+      content: "· ";
+      opacity: 0.5;
+    }
+
+    .hero-meta span:first-child::before {
+      content: "";
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin-bottom: 22px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Callout Quote */
+    .callout {
+      margin: 26px 0;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--text);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .callout p {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Three Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 20px;
+    }
+
+    .pillar-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pillar h3 {
+      font-size: 17px;
+      font-weight: 650;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .pillar p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Examples */
+    .examples {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .example-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+
+    .example-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .example-title {
+      font-size: 16.5px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .example-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .example-card p {
+      font-size: 15px;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Roadmap */
+    .roadmap {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .phase:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .phase-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      padding-top: 2px;
+    }
+
+    .phase-body h3 {
+      font-size: 16px;
+      font-weight: 650;
+      margin-bottom: 6px;
+    }
+
+    .phase-body p {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* Sustainability Grid */
+    .bullet-list {
+      margin-top: 18px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+    }
+
+    .bullet-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+
+    /* CTA Box */
+    .cta-box {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px 28px;
+    }
+
+    .cta-box h3 {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      font-size: 15.5px;
+      margin-bottom: 22px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 550;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+      .phase {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .nav-links a:not(.keep-mobile) {
+        display: none;
+      }
+      .hero {
+        padding: 52px 0 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" aria-label="Annapurna Home">
+        <svg width="56" height="20" viewBox="0 0 260 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 66 L30 54 L40 44 L48 42 L58 25 L64 19 L72 24 L84 34 L94 40 L106 29 L115 25 L126 33 L134 41 L143 36 L147 35 L157 50 L168 60 L180 55 L193 39 L203 23 L206 26.5 L209.5 22 L220 41 L233 54 L246 66" stroke="var(--logo-primary)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <div class="nav-links">
+        <a href="#why">Why</a>
+        <a href="#ai-native">AI-Native</a>
+        <a href="#how">How It Works</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#join" class="keep-mobile">Join</a>
+        <button class="theme-btn" id="themeToggle" type="button">DARK</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-emblem" aria-label="Annapurna">
+        <div class="hero-emblem-wordmark">ANNAPURNA</div>
+        <svg width="268" height="84" viewBox="0 0 260 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 66 L30 54 L40 44 L48 42 L58 25 L64 19 L72 24 L84 34 L94 40 L106 29 L115 25 L126 33 L134 41 L143 36 L147 35 L157 50 L168 60 L180 55 L193 39 L203 23 L206 26.5 L209.5 22 L220 41 L233 54 L246 66" stroke="var(--logo-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M53 33 L64 28 L74 33" stroke="var(--logo-secondary)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+          <path d="M106 35 L115 31 L123 37" stroke="var(--logo-secondary)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+          <path d="M198 35 L205.5 31 L213 36" stroke="var(--logo-secondary)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+          <path d="M14 73 H246" stroke="var(--logo-primary)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.25"/>
+        </svg>
+      </div>
+
+      <div class="hero-kicker">Project Proposal &amp; Manifesto · v0.1</div>
+      <h1>Idea is what matters.</h1>
+      <p class="hero-lead">
+        An AI-native open research and creation organization for everyday people—built for anyone with curiosity, a question worth pursuing, and no lab, advisor, or institutional badge behind them.
+      </p>
+      <div class="hero-meta">
+        <span>Open Research Organization</span>
+        <span>Not Limited to AI Topics</span>
+        <span>No Credentials Required</span>
+      </div>
+    </header>
+
+    <!-- 01: Why Annapurna -->
+    <section id="why">
+      <span class="section-num">01 / The Problem &amp; Why Annapurna</span>
+      <h2>Curiosity is everywhere. Publishing is still gated.</h2>
+      <p>
+        In 1950, <strong>Annapurna</strong> became the first 8,000-meter peak ever summited by humans. We chose the name because the spirit of exploration—asking hard questions and climbing into the unknown—has never belonged exclusively to institutions.
+      </p>
+      <p>
+        Yet today, the places where serious ideas and research get published—conferences like <strong>NeurIPS</strong> and <strong>ICLR</strong>, academic journals, corporate labs—remain overwhelmingly accessible only to universities, research institutes, and big tech companies. Everyday people with genuine research spirit rarely have a credible place to put their work into the world.
+      </p>
+      <p>
+        AI has changed the first half of the equation: for the first time, a single curious person can gather literature, clean messy data, write analysis code, build a working prototype, and produce a real first draft on their own.
+      </p>
+      <div class="callout">
+        <p>
+          Making something is no longer the hardest bottleneck. Being seen, being understood, receiving honest critique, and finding people who want to push an idea further—that is the gap Annapurna is here to close.
+        </p>
+      </div>
+      <p>
+        Annapurna is <strong>not</strong> a community exclusively for AI researchers, and projects here do not have to be about AI. It is a home for anyone who wants to investigate a question, test a hypothesis, or build something meaningful—regardless of background.
+      </p>
+    </section>
+
+    <!-- 02: What AI-Native Means -->
+    <section id="ai-native">
+      <span class="section-num">02 / Philosophy</span>
+      <h2>What “AI-Native” actually means.</h2>
+      <p>
+        Being AI-native does <strong>not</strong> mean slapping a chatbot into a website, nor does it mean everyone has to study foundation models.
+      </p>
+      <p>
+        It means we assume from day one that people will use whatever AI tools they already have in their hands—to search literature, process data, write scripts, design visuals, or organize drafts—and bring the result here to share. Nobody dictates which model or workflow you must use, and knowing how to code is never an entry ticket.
+      </p>
+      <p>
+        <strong>Idea is what matters.</strong> We look first at what you are trying to figure out, why it is worth exploring, and how far you have taken it. Work created with AI should never be treated as second-class simply because AI helped build it.
+      </p>
+      <p>
+        At the same time, openness demands <strong>epistemic honesty</strong>: if you publish a research claim or finding, you should clearly distinguish what is a <strong>hypothesis</strong> from what is backed by <strong>real evidence</strong>, and be transparent about your data, methods, and limitations.
+      </p>
+    </section>
+
+    <!-- 03: How It Works -->
+    <section id="how">
+      <span class="section-num">03 / How It Works</span>
+      <h2>Three things you can do at Annapurna.</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-tag">01 · Start</span>
+          <h3>Post an Idea</h3>
+          <p>
+            Have a question you want to untangle or a project you have been thinking about? Share it even before you start. Readers can leave comments, offer counterexamples, share leads, or jump in to explore it with you.
+          </p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-tag">02 · Share</span>
+          <h3>Publish a Work</h3>
+          <p>
+            Already built an essay, interactive map, dataset analysis, small tool, or personal experiment with AI? Publish it directly. It does not need to look like a formal paper, and it never waits for committee approval.
+          </p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-tag">03 · Build Together</span>
+          <h3>Feedback &amp; Collaboration</h3>
+          <p>
+            Readers can simply leave thoughtful comments and suggestions—or join a project if it excites them. Domain experts participate as <strong>collaborators</strong>, not gatekeepers. When work is published, every contributor is credited transparently by actual contribution.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Concrete Examples -->
+    <section id="examples">
+      <span class="section-num">04 / In Practice</span>
+      <h2>What this looks like in the real world.</h2>
+      <p>
+        Not every project needs an academic co-author to matter. Sometimes the most valuable thing is simply putting a sharp independent observation out there and letting a thoughtful community react to it.
+      </p>
+      <div class="examples">
+        <article class="example-card">
+          <div class="example-top">
+            <span class="example-title">Why Five Downtown Intersections Gridlock Every Evening</span>
+            <span class="example-pill">Independent Work · Community Feedback</span>
+          </div>
+          <p>
+            A daily commuter notices recurring traffic bottlenecks on the same five blocks. Using AI to clean public municipal traffic logs and generate a clean heatmap, they publish a short visual investigation on Annapurna. No committee, no formal paper—just clear evidence. Readers respond in the comments with their own street-level observations, point out blind spots in the data, and suggest variables to check next.
+          </p>
+        </article>
+
+        <article class="example-card">
+          <div class="example-top">
+            <span class="example-title">How 19th-Century Trade Routes Shaped Coastal Dialects &amp; Food</span>
+            <span class="example-pill">Open Idea · Collective Discussion</span>
+          </div>
+          <p>
+            A history enthusiast posts an early question along with AI-organized reading notes and a rough hypothesis map. Before writing anything formal, people from different regions reply with local archives, counterexamples, and linguistic clues—helping the author sharpen the question and avoid false leads.
+          </p>
+        </article>
+
+        <article class="example-card">
+          <div class="example-top">
+            <span class="example-title">Six Months of Humidity vs. Coffee Roasting Curves</span>
+            <span class="example-pill">Personal Experiment · Organic Collaboration</span>
+          </div>
+          <p>
+            An independent coffee shop owner logs six months of ambient humidity, roast profiles, and tasting notes, then uses AI to run an exploratory analysis—openly labeling small sample sizes and separating guesses from measured results. The post draws practical feedback from fellow roasters, and eventually sparks an optional second edition with a reader who enjoys statistics, credited transparently for their work.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05: Why Now & Roadmap -->
+    <section id="roadmap">
+      <span class="section-num">05 / Timing &amp; Roadmap</span>
+      <h2>Why now, and how we start.</h2>
+      <p>
+        <strong>Why now:</strong> For the first time in history, AI has pushed the cost of going from zero to a working first draft close to zero. Millions of curious people outside academia now have the tools to investigate and build—yet the publishing and feedback infrastructure around them is still stuck in the pre-AI era.
+      </p>
+      <div class="roadmap">
+        <div class="phase">
+          <div class="phase-label">Phase 1 · Now</div>
+          <div class="phase-body">
+            <h3>Manifesto &amp; First Ascent Cohort</h3>
+            <p>
+              Publish this manifesto, gather early explorers and thoughtful reviewers through Twitter and GitHub, and curate the first 10–20 open projects to establish the culture of curiosity and epistemic honesty.
+            </p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-label">Phase 2 · Next</div>
+          <div class="phase-body">
+            <h3>Lightweight Open Platform</h3>
+            <p>
+              Launch a minimal, open-source publishing and discussion space built around the core loop: Idea → Work → Constructive Comments → Transparent Contribution Attribution.
+            </p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-label">Phase 3 · Vision</div>
+          <div class="phase-body">
+            <h3>An Independent Open Research Network</h3>
+            <p>
+              Grow into a durable, globally recognized home for independent inquiry outside universities and big tech—where good ideas find readers, critique, and momentum on their own merits.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: Organization & Sustainability -->
+    <section id="organization">
+      <span class="section-num">06 / Organization &amp; Sustainability</span>
+      <h2>Built as an open organization, designed to last.</h2>
+      <p>
+        Annapurna is conceived as an <strong>open research organization and platform</strong>—not a traditional closed tech company. Our starting point is non-profit and mission-first: open access to ideas, no paywalls locking away curiosity, and no algorithmic engagement traps.
+      </p>
+      <p>
+        At the same time, idealistic communities only survive if they can sustain themselves. As the platform matures, we plan to support long-term operations through aligned, non-extractive models:
+      </p>
+      <ul class="bullet-list">
+        <li><strong>Grants &amp; Patronage:</strong> Philanthropic grants, individual patrons, and institutional sponsors who want to fund open citizen research.</li>
+        <li><strong>Compute &amp; Tool Partnerships:</strong> Partnering with AI, cloud, and data providers to give independent contributors accessible credits and infrastructure.</li>
+        <li><strong>Open Research Bounties:</strong> Allowing organizations or foundations to sponsor open public-interest questions while keeping all outputs openly published.</li>
+        <li><strong>Optional Team Services:</strong> Sustainable paid tooling for groups that need heavier collaborative workflows, while keeping public publishing and reading free forever.</li>
+      </ul>
+    </section>
+
+    <!-- 07: CTA -->
+    <section id="join">
+      <span class="section-num">07 / Get Involved</span>
+      <h2>Interested in building this together?</h2>
+      <p>
+        Annapurna is at day zero. We are sharing this early proposal publicly to see who else feels this gap—whether you have a weird question you have always wanted to investigate, enjoy giving thoughtful feedback on other people’s work, or support independent research organizations as a partner or backer.
+      </p>
+
+      <div class="cta-box">
+        <h3>Get in touch</h3>
+        <p>
+          If this resonates with you—whether you want to share an early idea, give feedback, or support Annapurna from day zero—drop me a note directly at <strong>clementwu4@gmail.com</strong>.
+        </p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:clementwu4@gmail.com?subject=Annapurna%20%E2%80%94%20Hello">
+            Email clementwu4@gmail.com
+          </a>
+          <button class="btn" id="copyEmailBtn" type="button">
+            Copy Email
+          </button>
+          <button class="btn" id="copyLinkBtn" type="button">
+            Copy Page Link
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Annapurna · Idea is what matters.</span>
+    <span>Open Research &amp; Creation Organization</span>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("annapurna-theme");
+    if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.body.classList.add("dark");
+      themeToggle.textContent = "LIGHT";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeToggle.textContent = isDark ? "LIGHT" : "DARK";
+      localStorage.setItem("annapurna-theme", isDark ? "dark" : "light");
+    });
+
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    copyEmailBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("clementwu4@gmail.com");
+        const orig = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = "Email Copied!";
+        setTimeout(() => (copyEmailBtn.textContent = orig), 1800);
+      } catch {
+        copyEmailBtn.textContent = "clementwu4@gmail.com";
+      }
+    });
+
+    const copyBtn = document.getElementById("copyLinkBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = orig), 1800);
+      } catch {
+        copyBtn.textContent = "Copy manually from address bar";
+      }
+    });
+  </script>
+</body>
+</html>

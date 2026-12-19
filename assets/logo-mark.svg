@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 84" fill="none">
+  <style>
+    .peak { stroke: #141413; }
+    .ridge { stroke: #767670; }
+    .base { stroke: #141413; stroke-opacity: 0.28; }
+    @media (prefers-color-scheme: dark) {
+      .peak { stroke: #F4F4F1; }
+      .ridge { stroke: #9499A1; }
+      .base { stroke: #F4F4F1; stroke-opacity: 0.28; }
+    }
+  </style>
+  <!-- Authentic Annapurna Massif skyline: Annapurna I -> Annapurna South -> Hiunchuli -> Sanctuary Gap -> Machapuchare (Fishtail) -->
+  <path
+    class="peak"
+    d="M14 66 L30 54 L40 44 L48 42 L58 25 L64 19 L72 24 L84 34 L94 40 L106 29 L115 25 L126 33 L134 41 L143 36 L147 35 L157 50 L168 60 L180 55 L193 39 L203 23 L206 26.5 L209.5 22 L220 41 L233 54 L246 66"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path class="ridge" d="M53 33 L64 28 L74 33" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+  <path class="ridge" d="M106 35 L115 31 L123 37" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+  <path class="ridge" d="M198 35 L205.5 31 L213 36" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+  <path class="base" d="M14 73 H246" stroke-width="1.3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #F9F9F7; }
+    .peak { stroke: #141413; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #121417; }
+      .peak { stroke: #F4F4F1; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <path
+    class="peak"
+    d="M8 44 L20 27 L25 22 L31 32 L36 27 L42 38 L48 24 L50 26.5 L52 23.5 L57 44"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
